@@ -17,7 +17,7 @@ Owlert never says a site is "safe", only that it found no problems.
 
 ## Download
 
-Get the latest zip from [Releases](https://github.com/samuele-perrone/Owlert/releases/latest). Unzip it, open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and pick the unzipped folder.
+Get the latest zip from [Releases](https://github.com/sam-perrone/Owlert/releases/latest). Unzip it, open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and pick the unzipped folder.
 
 To publish a new release, bump the version and push the tag. GitHub Actions builds the zip and attaches it:
 
