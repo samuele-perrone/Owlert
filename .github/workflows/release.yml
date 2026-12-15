@@ -48,7 +48,7 @@ jobs:
         run: |
           prerelease=""
           case "$GITHUB_REF_NAME" in v0.*) prerelease="--prerelease" ;; esac
-          gh release create "$GITHUB_REF_NAME" .output/*-chrome.zip \
+          gh release create "$GITHUB_REF_NAME" dist/*-chrome.zip \
             --title "Owlert $GITHUB_REF_NAME" \
             --notes-file .github/release-notes.md \
             --generate-notes \

@@ -34,13 +34,13 @@ You need Node 22.18 or newer (the scripts run TypeScript directly).
 npm install
 cp server/.env.example server/.env   # add keys if you have them (optional)
 npm run server                       # Owlert API on http://localhost:8787
-npm run build                        # extension in .output/chrome-mv3
+npm run build                        # extension in dist/chrome-mv3
 ```
 
 Then load it into Chrome:
 
 1. Open `chrome://extensions` and turn on **Developer mode**.
-2. Click **Load unpacked** and pick `.output/chrome-mv3`.
+2. Click **Load unpacked** and pick `dist/chrome-mv3`.
 3. Pin the owl to the toolbar.
 
 To try it out:
@@ -94,7 +94,7 @@ Verdicts are cached for 6 hours. After you change the test hosts or API keys, re
 | Command | What it does |
 |---|---|
 | `npm run dev` | Rebuild the extension on save |
-| `npm run build` | Production build in `.output/chrome-mv3` |
+| `npm run build` | Production build in `dist/chrome-mv3` |
 | `npm run zip` | Zip for the Chrome Web Store |
 | `npm run server` | Run the API locally on port 8787 |
 | `npm test` | Unit tests for the verdict rules and look-alike check |

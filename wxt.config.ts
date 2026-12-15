@@ -4,6 +4,8 @@ import { defineConfig } from 'wxt';
 export default defineConfig({
   srcDir: 'extension',
   publicDir: 'extension/public',
+  // Not ".output": macOS hides dot-folders, so it couldn't be picked in "Load unpacked".
+  outDir: 'dist',
   manifest: {
     name: '__MSG_extName__',
     description: '__MSG_extDescription__',
