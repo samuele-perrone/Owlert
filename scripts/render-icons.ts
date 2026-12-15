@@ -2,7 +2,7 @@
 // Usage: npm run icons
 import { Resvg } from '@resvg/resvg-js';
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { owlSvg, OWL_COLORS, type OwlState } from '../extension/lib/owl.ts';
+import { owlDotSvg, owlSvg, OWL_COLORS, type OwlState } from '../extension/lib/owl.ts';
 
 const iconDir = new URL('../extension/public/icon/', import.meta.url);
 const brandDir = new URL('../brand/', import.meta.url);
@@ -19,11 +19,11 @@ for (const size of [16, 32, 48, 128]) {
   writeFileSync(new URL(`${size}.png`, iconDir), png(svg, size));
 }
 
-// Toolbar state icons. The badge ring is transparent so it works on light and dark toolbars.
+// Toolbar state icons: a coloured dot with a solid owl, readable at 16 px on any toolbar.
 const states: OwlState[] = ['plain', 'checking', 'ok', 'info', 'warn', 'danger'];
 for (const state of states) {
   for (const size of [16, 32]) {
-    const svg = owlSvg(state, { size, detail: size >= 32 });
+    const svg = owlDotSvg(state, size);
     writeFileSync(new URL(`state-${state}-${size}.png`, iconDir), png(svg, size));
   }
 }
