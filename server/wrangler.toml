@@ -1,0 +1,7 @@
+# Deploy the Owlert API to Cloudflare Workers:
+#   npx wrangler deploy --config server/wrangler.toml
+#   npx wrangler secret put SAFE_BROWSING_KEY --config server/wrangler.toml
+#   npx wrangler secret put URLHAUS_KEY --config server/wrangler.toml
+name = "owlert-api"
+main = "handler.ts"
+compatibility_date = "2026-11-01"

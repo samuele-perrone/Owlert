@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Owlert stopped this page</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body class="level-danger">
+    <main class="page">
+      <div class="owl" id="owl"></div>
+      <p class="eyebrow" data-i18n="warning_eyebrow"></p>
+      <h1 data-i18n="title_danger"></h1>
+      <p class="host" id="host"></p>
+      <p class="lede" data-i18n="warning_lede"></p>
+      <ul class="reasons" id="reasons"></ul>
+
+      <div class="btn-row">
+        <button class="btn primary" id="leave" type="button" data-i18n="btn_leave"></button>
+        <button class="btn ghost" id="ask" type="button" data-i18n="btn_ask"></button>
+      </div>
+      <p class="note" id="ask-status" role="status" hidden></p>
+      <p class="copybox" id="ask-box" hidden></p>
+
+      <div class="proceed">
+        <button class="link" id="proceed" type="button" data-i18n="warning_proceed"></button>
+        <div class="confirm" id="confirm" hidden>
+          <p data-i18n="warning_proceed_confirm"></p>
+          <div class="confirm-row">
+            <button class="btn ghost" id="proceed-yes" type="button" data-i18n="warning_proceed_yes"></button>
+            <button class="btn primary" id="proceed-no" type="button" data-i18n="btn_leave"></button>
+          </div>
+        </div>
+      </div>
+
+      <label class="toggle">
+        <input type="checkbox" id="large-text" />
+        <span data-i18n="large_text"></span>
+      </label>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

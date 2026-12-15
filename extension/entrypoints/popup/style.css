@@ -1,0 +1,27 @@
+body { width: 360px; }
+:root.large body { width: 420px; }
+
+#card { display: flex; flex-direction: column; }
+
+.top {
+  display: flex; gap: 14px; align-items: center;
+  padding: 18px; background: var(--tint); border-bottom: 1px solid var(--line);
+}
+.owl { flex: none; width: 60px; height: 60px; }
+.owl svg { width: 100%; height: 100%; display: block; }
+.head-text { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+h1 { font-size: 1.4rem; color: var(--tone); }
+
+.body { padding: 16px 18px; display: flex; flex-direction: column; gap: 14px; }
+.reasons:empty { display: none; }
+
+.report-form { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
+
+.foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 18px; border-top: 1px solid var(--line); font-size: .88rem; color: var(--muted);
+}
+.toggle { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; min-height: 32px; }
+.toggle input { width: 18px; height: 18px; accent-color: var(--owl); margin: 0; }
+.brand { font-family: var(--f-display); font-weight: 600; color: var(--owl); }
+@media (prefers-color-scheme: dark) { .brand { color: var(--muted); } }

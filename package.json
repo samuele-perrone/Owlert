@@ -1,0 +1,29 @@
+{
+  "name": "owlert",
+  "version": "0.1.0",
+  "description": "A wise friend that checks websites for you. Browser extension that warns about scam, spam and AI-generated websites.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wxt",
+    "build": "wxt build",
+    "zip": "wxt zip",
+    "postinstall": "wxt prepare",
+    "server": "node --env-file-if-exists=server/.env server/dev.ts",
+    "icons": "node scripts/render-icons.ts",
+    "top-sites": "node scripts/fetch-top-sites.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"tests/*.test.ts\""
+  },
+  "dependencies": {
+    "@fontsource/atkinson-hyperlegible": "5.3.0",
+    "@fontsource/fredoka": "5.3.0",
+    "tldts": "7.6.3"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "2.6.2",
+    "@types/node": "^25.9.12",
+    "typescript": "5.9.3",
+    "wxt": "0.21.5"
+  }
+}

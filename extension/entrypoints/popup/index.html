@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Owlert</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main id="card" class="level-checking">
+      <header class="top">
+        <div class="owl" id="owl"></div>
+        <div class="head-text">
+          <h1 id="title" aria-live="polite"></h1>
+          <div class="host" id="host"></div>
+        </div>
+      </header>
+
+      <section class="body">
+        <ul class="reasons" id="reasons"></ul>
+        <p class="note" id="note" hidden></p>
+
+        <div class="btn-row" id="danger-actions" hidden>
+          <button class="btn primary" id="leave" type="button" data-i18n="btn_leave"></button>
+          <button class="btn ghost" id="ask" type="button" data-i18n="btn_ask"></button>
+        </div>
+        <p class="note" id="ask-status" role="status" hidden></p>
+        <p class="copybox" id="ask-box" hidden></p>
+
+        <div id="report" hidden>
+          <button class="link" id="report-open" type="button" data-i18n="btn_report"></button>
+          <div class="report-form" id="report-form" hidden>
+            <p data-i18n="report_question"></p>
+            <div class="btn-row">
+              <button class="btn ghost" id="report-fine" type="button" data-i18n="btn_report_fine"></button>
+              <button class="btn ghost" id="report-scam" type="button" data-i18n="btn_report_scam"></button>
+              <button class="link" id="report-cancel" type="button" data-i18n="btn_cancel"></button>
+            </div>
+          </div>
+          <p class="note" id="report-status" role="status" hidden></p>
+        </div>
+      </section>
+
+      <footer class="foot">
+        <label class="toggle">
+          <input type="checkbox" id="large-text" />
+          <span data-i18n="large_text"></span>
+        </label>
+        <span class="brand">Owlert</span>
+      </footer>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
