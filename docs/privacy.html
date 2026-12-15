@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Owlert privacy policy</title>
+<link rel="icon" href="owlert.svg">
+<style>
+  :root { --bg: #F5F8F9; --ink: #142A33; --muted: #4F6570; --line: #D6E2E6; --owl: #234B5A; --soft: #E2EEF1; color-scheme: light; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0D191F; --ink: #E5EEF1; --muted: #9AB0BA; --line: #25404B; --owl: #8CC2D2; --soft: #1A333E; color-scheme: dark; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; padding: 48px max(16px, env(safe-area-inset-left)) 80px; }
+  main { max-width: 680px; margin: 0 auto; }
+  header { display: flex; gap: 16px; align-items: center; margin-bottom: 8px; }
+  header img { width: 64px; height: 64px; }
+  h1 { font-size: 2rem; line-height: 1.15; margin: 0; color: var(--owl); }
+  h2 { font-size: 1.2rem; margin: 2.2em 0 .4em; }
+  p, li { max-width: 65ch; }
+  .meta { color: var(--muted); font-size: .92rem; margin: 0 0 1.5em; }
+  .summary { background: var(--soft); border-radius: 14px; padding: 16px 20px; }
+  .summary ul { margin: .4em 0 0; padding-left: 1.2em; }
+  table { width: 100%; border-collapse: collapse; font-size: .93rem; margin-top: .6em; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 8px; border-bottom: 1px solid var(--line); }
+  th { font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  .tbl { overflow-x: auto; }
+  a { color: var(--owl); }
+  code { font-size: .9em; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="owlert.svg" alt="">
+    <h1>Owlert privacy policy</h1>
+  </header>
+  <p class="meta">Effective 15 December 2026</p>
+
+  <div class="summary">
+    <strong>In short</strong>
+    <ul>
+      <li>To check a website, Owlert sends its <strong>name</strong> (like <code>example.com</code>), never the full address, the page’s content or anything you type.</li>
+      <li>Owlert keeps no history of the websites you visit.</li>
+      <li>There are no accounts, no ads and no analytics, and Owlert never sells data.</li>
+    </ul>
+  </div>
+
+  <h2>What Owlert does</h2>
+  <p>Owlert is a browser extension that warns you about scam, spam and fake websites. When you open a website, it checks the website’s name against public safety lists and a few simple signs of risk, then shows the result in the toolbar.</p>
+
+  <h2>What leaves your browser</h2>
+  <div class="tbl">
+  <table>
+    <thead><tr><th>What</th><th>Sent to</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>The website’s hostname, e.g. <code>shop.example.com</code></td><td>The Owlert server, hosted on Cloudflare Workers</td><td>To check it against safety lists</td></tr>
+      <tr><td>The same hostname</td><td>Google Safe Browsing and URLhaus (abuse.ch), from the Owlert server, not from your browser</td><td>These lists say whether a site is known for phishing or malware</td></tr>
+      <tr><td>The website’s main domain, e.g. <code>example.com</code></td><td><a href="https://rdap.org">rdap.org</a> and the official registry for that domain ending</td><td>To find out how old the website is. New websites are a common sign of scams</td></tr>
+      <tr><td>The hostname, your choice (“fine” or “scam”) and Owlert’s verdict</td><td>The Owlert server, only when you press “Report a problem”</td><td>To fix mistakes and find new scams</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Like any website, these services see your IP address when your browser or the Owlert server contacts them. The Owlert server doesn’t store your IP address or the hostnames it checks. To keep checks fast, it remembers recent results for each hostname for up to 30 minutes, with nothing that links them to you.</p>
+
+  <h2>What stays on your device</h2>
+  <ul>
+    <li><strong>Page checks.</strong> On each page, Owlert looks at whether there’s a password box or a card number box, and whether the text contains phrases that AI chat tools leave behind. This happens inside your browser, and nothing from the page is sent anywhere.</li>
+    <li><strong>Saved results.</strong> Recent verdicts are kept in your browser for up to 6 hours, and domain ages for up to 7 days, so websites don’t need checking again on every visit.</li>
+    <li><strong>Your settings.</strong> The “Larger text” setting is saved with Chrome’s sync storage, so it follows you if you use Chrome sync.</li>
+    <li><strong>Pages you chose to open anyway.</strong> If you continue past a warning, Owlert remembers that until you close the browser.</li>
+  </ul>
+  <p>Removing the extension deletes all of this.</p>
+
+  <h2>What Owlert never does</h2>
+  <ul>
+    <li>It never collects your name, email address, passwords, form entries or page content.</li>
+    <li>It never keeps a history of the websites you visit.</li>
+    <li>It never sells or shares data for advertising, and it never uses data for anything other than warning you about risky websites.</li>
+  </ul>
+
+  <h2>Permissions</h2>
+  <ul>
+    <li><strong>Read the websites you visit</strong> (“all sites”): to check each site, look for password and card boxes, and show the warning banner.</li>
+    <li><strong>Navigation</strong> (<code>webNavigation</code>): to check a website as it starts to load, so a dangerous one can be stopped first.</li>
+    <li><strong>Storage</strong>: to save results and your settings.</li>
+  </ul>
+
+  <h2>Children</h2>
+  <p>Owlert doesn’t knowingly collect any information about children, or about anyone else.</p>
+
+  <h2>Changes</h2>
+  <p>If this policy changes, the new version will be posted here with a new date. The extension’s <a href="https://github.com/samuele-perrone/Owlert">source code is public</a>, so anyone can check what it does.</p>
+
+  <h2>Contact</h2>
+  <p>For questions, <a href="https://github.com/samuele-perrone/Owlert/issues">open an issue on GitHub</a>.</p>
+</main>
+</body>
+</html>
