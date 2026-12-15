@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Owlert screenshot</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@600&display=swap">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1280px; height: 800px; overflow: hidden; }
+  body {
+    background: #D7E9EE; color: #142A33;
+    font: 20px/1.5 'Atkinson Hyperlegible', system-ui, sans-serif;
+    display: grid; grid-template-columns: 430px 1fr; gap: 40px; padding: 56px 56px 0 72px;
+  }
+  .copy { display: flex; flex-direction: column; gap: 18px; padding-top: 110px; }
+  .brand { display: flex; align-items: center; gap: 12px; font: 600 26px 'Fredoka', sans-serif; color: #234B5A; }
+  .brand img { width: 44px; height: 44px; }
+  h1 { font: 600 46px/1.1 'Fredoka', sans-serif; margin: 0; color: #142A33; text-wrap: balance; }
+  p { margin: 0; color: #3B5560; font-size: 21px; }
+
+  .browser { position: relative; background: #fff; border-radius: 14px 14px 0 0; box-shadow: 0 30px 80px -30px rgba(15,33,41,.5); overflow: hidden; height: 760px; }
+  .chrome { height: 52px; background: #F1F3F4; display: flex; align-items: center; gap: 12px; padding: 0 16px; border-bottom: 1px solid #DADCE0; }
+  .dots { display: flex; gap: 8px; } .dots i { width: 12px; height: 12px; border-radius: 50%; background: #D5D8DC; display: block; }
+  .url { flex: 1; height: 34px; border-radius: 17px; background: #fff; display: flex; align-items: center; padding: 0 16px; font: 15px system-ui, sans-serif; color: #3C4043; }
+  .toolbar-owl { width: 24px; height: 24px; }
+  .page { padding: 40px 48px; display: flex; flex-direction: column; gap: 18px; opacity: .55; }
+  .page b { display: block; height: 22px; border-radius: 6px; background: #E3E8EA; }
+  .page b.h { height: 40px; width: 60%; background: #D5DDE0; }
+  .page b.s { width: 80%; } .page b.t { width: 45%; }
+  .page .img { height: 220px; border-radius: 12px; background: #E9EEF0; }
+  .popup { position: absolute; right: 14px; top: 58px; width: 360px; border: 0; border-radius: 12px; box-shadow: 0 18px 50px -14px rgba(15,33,41,.55); background: #fff; }
+</style>
+</head>
+<body>
+  <div class="copy">
+    <div class="brand"><img src="/icon/128.png" alt="">Owlert</div>
+    <h1 id="headline"></h1>
+    <p id="sub"></p>
+  </div>
+  <div class="browser">
+    <div class="chrome">
+      <div class="dots"><i></i><i></i><i></i></div>
+      <div class="url" id="url"></div>
+      <img class="toolbar-owl" id="tb" alt="">
+    </div>
+    <div class="page"><b class="h"></b><b></b><b class="s"></b><div class="img"></div><b></b><b class="t"></b></div>
+    <iframe class="popup" id="popup" title="Owlert popup"></iframe>
+  </div>
+<script>
+  const COPY = {
+    danger: ['Stops dangerous websites before they open', 'Owlert checks every website against public safety lists, and explains what’s wrong in plain words.'],
+    warn: ['Warns you before you type card details on a risky site', 'Brand-new websites, spam and fake brand names get a clear “Be careful”.'],
+    ok: ['Quiet when everything looks fine', 'A happy green owl. No pop-ups, nothing to set up.'],
+    info: ['Spots text left behind by AI tools', 'A gentle heads-up, never a scare. Check health and money advice with a source you trust.'],
+  };
+  const s = new URLSearchParams(location.search).get('s') || 'danger';
+  const HOSTS = { danger: 'mybank-secure-login.top', warn: 'parcel-redelivery-fee.com', ok: 'wikipedia.org', info: 'daily-health-tips-now.net' };
+  document.getElementById('headline').textContent = COPY[s][0];
+  document.getElementById('sub').textContent = COPY[s][1];
+  document.getElementById('url').textContent = HOSTS[s];
+  document.getElementById('tb').src = '/icon/state-' + s + '-32.png';
+  const f = document.getElementById('popup');
+  f.src = '/_shot-popup.html?s=' + s;
+  const fit = () => { try { f.style.height = f.contentDocument.body.scrollHeight + 'px'; } catch {} };
+  f.addEventListener('load', () => { fit(); setTimeout(fit, 300); setTimeout(fit, 1200); });
+</script>
+</body>
+</html>

@@ -13,7 +13,8 @@
     "icons": "node scripts/render-icons.ts",
     "top-sites": "node scripts/fetch-top-sites.ts",
     "typecheck": "tsc --noEmit",
-    "test": "node --test \"tests/*.test.ts\""
+    "test": "node --test \"tests/*.test.ts\"",
+    "store-shots": "node scripts/store-shots.ts"
   },
   "dependencies": {
     "@fontsource/atkinson-hyperlegible": "5.3.0",
