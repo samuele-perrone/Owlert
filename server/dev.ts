@@ -8,6 +8,7 @@ const env: Env = {
   SAFE_BROWSING_KEY: process.env.SAFE_BROWSING_KEY,
   URLHAUS_KEY: process.env.URLHAUS_KEY,
   OWLERT_TEST_DANGER: process.env.OWLERT_TEST_DANGER,
+  OWLERT_TEST_WARN: process.env.OWLERT_TEST_WARN,
 };
 
 createServer(async (req, res) => {
@@ -28,4 +29,5 @@ createServer(async (req, res) => {
     .join(', ');
   console.log(`Owlert API on http://localhost:${PORT}  ·  openphish: on, ${on}`);
   if (env.OWLERT_TEST_DANGER) console.log(`Test danger hosts: ${env.OWLERT_TEST_DANGER}`);
+  if (env.OWLERT_TEST_WARN) console.log(`Test "be careful" hosts: ${env.OWLERT_TEST_WARN}`);
 });

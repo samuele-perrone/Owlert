@@ -13,6 +13,8 @@ export interface Env {
   URLHAUS_KEY?: string;
   /** Comma-separated hosts that always come back as dangerous. For testing the warning page. */
   OWLERT_TEST_DANGER?: string;
+  /** Comma-separated hosts that always come back as "be careful". For testing the banner. */
+  OWLERT_TEST_WARN?: string;
 }
 
 type Category = 'phishing' | 'malware' | 'unwanted' | 'spam';
@@ -105,10 +107,16 @@ async function openPhishCheck(host: string): Promise<SourceResult> {
   return { listings: hosts.has(host) ? [{ source: 'openphish', category: 'phishing' }] : [] };
 }
 
+function matches(host: string, list: string | undefined): boolean {
+  const hosts = (list ?? '').split(',').map((h) => h.trim().toLowerCase()).filter(Boolean);
+  return hosts.some((h) => host === h || host.endsWith(`.${h}`));
+}
+
 function testList(host: string, env: Env): SourceResult {
-  const hosts = (env.OWLERT_TEST_DANGER ?? '').split(',').map((h) => h.trim().toLowerCase()).filter(Boolean);
-  const hit = hosts.some((h) => host === h || host.endsWith(`.${h}`));
-  return { listings: hit ? [{ source: 'test', category: 'phishing' }] : [] };
+  if (matches(host, env.OWLERT_TEST_DANGER)) return { listings: [{ source: 'test', category: 'phishing' }] };
+  // A single spam listing from a non-strong source gives "be careful".
+  if (matches(host, env.OWLERT_TEST_WARN)) return { listings: [{ source: 'test-warn', category: 'spam' }] };
+  return { listings: [] };
 }
 
 // ---------- routes ----------
@@ -167,7 +175,7 @@ export default {
           openphish: true,
           safebrowsing: !!env.SAFE_BROWSING_KEY,
           urlhaus: !!env.URLHAUS_KEY,
-          test: !!env.OWLERT_TEST_DANGER,
+          test: !!(env.OWLERT_TEST_DANGER || env.OWLERT_TEST_WARN),
         },
       });
     }
