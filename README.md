@@ -15,6 +15,17 @@ Owlert is a browser extension that warns people about scam, spam and fake websit
 
 Owlert never says a site is "safe", only that it found no problems.
 
+## Download
+
+Get the latest zip from [Releases](https://github.com/samuele-perrone/Owlert/releases/latest). Unzip it, open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and pick the unzipped folder.
+
+To publish a new release, bump the version and push the tag. GitHub Actions builds the zip and attaches it:
+
+```sh
+npm version patch        # or minor / major
+git push --follow-tags
+```
+
 ## Quick start
 
 You need Node 22.18 or newer (the scripts run TypeScript directly).

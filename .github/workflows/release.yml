@@ -1,0 +1,55 @@
+# Builds the extension and publishes a GitHub release with the zip attached.
+# Trigger: push a tag that matches package.json, e.g.
+#   npm version patch && git push --follow-tags
+#
+# Optional repository variable OWLERT_API_URL points the build at a deployed Owlert API
+# (Settings → Secrets and variables → Actions → Variables). Without it, the build uses
+# http://localhost:8787 (run `npm run server`).
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Check tag matches package.json
+        run: |
+          version="v$(node -p "require('./package.json').version")"
+          if [ "$version" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME doesn't match package.json version $version" >&2
+            exit 1
+          fi
+
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+
+      - name: Build zip
+        run: npm run zip
+        env:
+          WXT_OWLERT_API_URL: ${{ vars.OWLERT_API_URL }}
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          prerelease=""
+          case "$GITHUB_REF_NAME" in v0.*) prerelease="--prerelease" ;; esac
+          gh release create "$GITHUB_REF_NAME" .output/*-chrome.zip \
+            --title "Owlert $GITHUB_REF_NAME" \
+            --notes-file .github/release-notes.md \
+            --generate-notes \
+            $prerelease
