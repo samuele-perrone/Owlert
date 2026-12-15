@@ -9,4 +9,4 @@ Chrome only installs extensions from outside the Chrome Web Store in developer m
 
 Keep the unzipped folder: Chrome loads the extension from it.
 
-> **Developer preview.** The hosted Owlert API isn't live yet. Without it, Owlert still checks for look-alike brand names, brand-new domains and leftover AI chatbot text. To add the safety lists (OpenPhish, Google Safe Browsing, URLhaus), run the API locally with `npm run server`. See the README.
+Once Owlert is in the Chrome Web Store, install it from there instead to get automatic updates.
