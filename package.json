@@ -1,6 +1,6 @@
 {
   "name": "owlert",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A wise friend that checks websites for you. Browser extension that warns about scam, spam and AI-generated websites.",
   "private": true,
   "type": "module",
