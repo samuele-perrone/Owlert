@@ -48,7 +48,7 @@ BUILT TO BE EASY
 PRIVATE BY DESIGN
 • To check a website, Owlert sends only its name (like example.com), never the full address, the page's content or anything you type
 • No accounts, no ads, no analytics. Owlert never sells data
-• Open source: https://github.com/sam-perrone/Owlert
+• Open source: https://github.com/samuele-perrone/Owlert
 
 Owlert never claims a website is "safe". It tells you when it found no problems, and when it did.
 ```
@@ -58,9 +58,9 @@ Owlert never claims a website is "safe". It tells you when it found no problems,
 - Screenshots (1280×800, at least 1): `store/screenshots/`
 - Small promo tile (440×280): `store/promo-small.png`
 
-**Homepage URL:** https://github.com/sam-perrone/Owlert
+**Homepage URL:** https://github.com/samuele-perrone/Owlert
 
-**Support URL:** https://github.com/sam-perrone/Owlert/issues
+**Support URL:** https://github.com/samuele-perrone/Owlert/issues
 
 ## Privacy practices tab
 
@@ -99,7 +99,7 @@ Tick all three certifications:
 - ☑ I do not use or transfer user data for purposes that are unrelated to my item's single purpose
 - ☑ I do not use or transfer user data to determine creditworthiness or for lending purposes
 
-**Privacy policy URL:** https://sam-perrone.github.io/Owlert/privacy.html
+**Privacy policy URL:** https://samuele-perrone.github.io/Owlert/privacy.html
 
 ## Distribution
 
