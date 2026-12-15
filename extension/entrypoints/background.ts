@@ -157,15 +157,26 @@ export default defineBackground(() => {
     if (verdict) await maybeBlock(d.tabId, d.url, verdict);
   });
 
-  browser.webNavigation.onCommitted.addListener(async (d) => {
-    if (d.frameId !== 0) return;
-    await browser.storage.session.set({ [`t:${d.tabId}`]: { url: d.url, signals: null } satisfies TabState });
-    if (!checkableUrl(d.url)) {
-      await setIcon(d.tabId, 'unknown');
+  const showVerdictFor = async (tabId: number, url: string) => {
+    await browser.storage.session.set({ [`t:${tabId}`]: { url, signals: null } satisfies TabState });
+    if (!checkableUrl(url)) {
+      await setIcon(tabId, 'unknown');
       return;
     }
-    await setIcon(d.tabId, 'checking');
-    await refreshTab(d.tabId, d.url, null);
+    await setIcon(tabId, 'checking');
+    await refreshTab(tabId, url, null);
+  };
+
+  browser.webNavigation.onCommitted.addListener(async (d) => {
+    if (d.frameId === 0) await showVerdictFor(d.tabId, d.url);
+  });
+
+  // Pages that fail to load ("This site can't be reached") never commit, but the tab
+  // still shows their address. Scam look-alikes are often parked or offline, so judge
+  // them too. ERR_ABORTED means the navigation was cancelled and the tab stayed put.
+  browser.webNavigation.onErrorOccurred.addListener(async (d) => {
+    if (d.frameId !== 0 || d.error === 'net::ERR_ABORTED') return;
+    await showVerdictFor(d.tabId, d.url);
   });
 
   browser.tabs.onRemoved.addListener((tabId) => {
