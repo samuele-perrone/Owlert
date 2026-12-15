@@ -107,46 +107,33 @@ export function owlSvg(state: OwlState, opts: OwlOptions = {}): string {
 
 // ---------- toolbar dot ----------
 // Chrome draws toolbar icons at 16 px, where the full owl is too small to read.
-// The toolbar version is a dot filled with the verdict colour and a solid owl inside,
-// so the state shows from across the room. The eyes still change per state.
+// The toolbar version is a dot in the verdict colour with a minimal white owl:
+// V-shaped brow between the ear tufts and ring eyes, so it reads as an owl, not a cat.
+// The colour carries the state; the popup spells it out in words.
 
-const DOT: Record<OwlState, { bg: string; fg: string }> = {
-  plain: { bg: c.owl, fg: '#FFFFFF' },
-  checking: { bg: c.wait, fg: '#FFFFFF' },
-  ok: { bg: c.ok, fg: '#FFFFFF' },
-  info: { bg: c.info, fg: '#FFFFFF' },
-  warn: { bg: c.warn, fg: '#2A1B00' }, // white on amber is too faint
-  danger: { bg: c.danger, fg: '#FFFFFF' },
+const DOT_BG: Record<OwlState, string> = {
+  plain: c.owl,
+  checking: c.wait,
+  ok: c.ok,
+  info: c.info,
+  warn: '#D47A00', // darker than the brand amber so the white owl stays visible
+  danger: c.danger,
 };
 
-function dotEyes(kind: Parameters<typeof eyes>[0], bg: string, fg: string): string {
-  const sockets = (r: number) =>
-    `<circle cx="46" cy="60" r="${r}" fill="${bg}"/><circle cx="82" cy="60" r="${r}" fill="${bg}"/>`;
-  const pupils = (r: number, dx = 0) =>
-    `<circle cx="${46 + dx}" cy="61" r="${r}" fill="${fg}"/><circle cx="${82 + dx}" cy="61" r="${r}" fill="${fg}"/>`;
-  switch (kind) {
-    case 'happy':
-      return `<path d="M35 64 Q46 50 57 64 M71 64 Q82 50 93 64" fill="none" stroke="${bg}" stroke-width="9" stroke-linecap="round"/>`;
-    case 'wide':
-      return sockets(17) + pupils(5);
-    case 'side':
-      return sockets(14) + pupils(6.5, 5);
-    case 'squint':
-      return sockets(14) + pupils(6.5) + `<path d="M30 46 L58 53 M98 46 L70 53" fill="none" stroke="${fg}" stroke-width="10" stroke-linecap="round"/>`;
-    default:
-      return sockets(14) + pupils(6.5);
-  }
-}
+const DOT_OWL =
+  'M22 16 Q44 24 64 38 Q84 24 106 16 L102 58 C106 94 88 116 64 116 C40 116 22 94 26 58 Z';
 
 export function owlDotSvg(state: OwlState, size = 128): string {
-  const { bg, fg } = DOT[state];
+  const bg = DOT_BG[state];
+  const w = '#FFFFFF';
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="${size}" height="${size}" aria-hidden="true">` +
     `<circle cx="64" cy="64" r="64" fill="${bg}"/>` +
-    `<g transform="translate(64 67) scale(0.8) translate(-64 -65)">` +
-    `<path d="${BODY_PATH}" fill="${fg}" stroke="${fg}" stroke-width="8" stroke-linejoin="round"/>` +
-    dotEyes(EYES[state], bg, fg) +
-    `<path d="M58 76 L70 76 L64 87 Z" fill="${bg}" stroke="${bg}" stroke-width="3" stroke-linejoin="round"/>` +
+    `<g transform="translate(64 66) scale(0.8) translate(-64 -66)">` +
+    `<path d="${DOT_OWL}" fill="${w}" stroke="${w}" stroke-width="6" stroke-linejoin="round"/>` +
+    `<circle cx="45" cy="64" r="17" fill="${bg}"/><circle cx="83" cy="64" r="17" fill="${bg}"/>` +
+    `<circle cx="45" cy="64" r="7" fill="${w}"/><circle cx="83" cy="64" r="7" fill="${w}"/>` +
+    `<path d="M57 82 L71 82 L64 95 Z" fill="${bg}" stroke="${bg}" stroke-width="3" stroke-linejoin="round"/>` +
     `</g></svg>`
   );
 }
